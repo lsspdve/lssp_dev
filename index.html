@@ -4,18 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LSSP &amp; VRDS — Local Audio Stem &amp; Vocal Studio</title>
-<link rel="preconnect" href="https://googleapis.com">
-<link href="https://googleapis.com" rel="stylesheet">
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header>
   <div class="wrap nav-bar">
-    <a href="#" class="logo">LSSP &amp; VRDS <span>STUDIO</span></a>
+    <a href="#" class="logo" aria-label="LSSP &amp; VRDS Studio"><img src="assets/logo.svg" alt="LSSP" width="150" height="64"></a>
     <nav class="nav-links">
       <a href="#lssp">LSSP Studio</a>
       <a href="#vrds">VRDS Engine</a>
-      <a href="#specs">Tech Specs</a>
+      <a href="#harmony">Harmonizer</a>
+      <a href="#demos">Audio Demos</a>
+      <a href="#specs">Overview</a>
       <a href="#download">Download</a>
       <a href="#support">Support</a>
     </nav>
@@ -31,180 +32,220 @@
 <main>
   <div class="hero">
     <div class="wrap">
-      <span class="badge">WINDOWS DESKTOP · 100% LOCAL GPU · ALL-IN-ONE AI AUDIO WORKSTATION</span>
-      <h1 id="t-hero-title">All-in-one local AI audio workstation: from 6-stem separation to AI harmony, re-voicing, and arrangement.</h1>
-      <p id="t-hero-desc">LSSP / VRDS Studio runs 100% locally on your GPU with zero cloud latency or upload limits. Extract 6 stems, analyze key via RMVPE F0 priority tracking, and bridge straight into VRDS without re-uploading for AI harmony, gender re-voicing, and arrangement.</p>
+      <span class="badge">WINDOWS DESKTOP · 100% LOCAL GPU · AUDIO WORKSTATION</span>
+      <h1 id="t-hero-title">All-in-one local audio studio for 6-stem separation, vocal re-voicing, and multitrack mixing.</h1>
+      <p id="t-hero-desc">Run everything locally on your Windows GPU with zero cloud uploads. Split any track into 6 stems, detect Key &amp; BPM, and send vocals straight to VRDS for AI voice conversion and mixing.</p>
       <div class="hero-btns">
-        <a href="#download" class="btn-primary">Download — Coming Soon</a>
-        <a href="#vrds" class="btn-secondary">Explore VRDS Vocal Engine</a>
+        <a href="#download" class="btn-primary">Coming Soon (Windows)</a>
+        <a href="#vrds" class="btn-secondary">Explore VRDS Studio</a>
       </div>
       <div class="shot-box">
         <img src="assets/lssp_main.png" alt="LSSP Main Studio Screenshot">
         <div class="shot-cap">
-          <span>LSSP MAIN STUDIO — 6-STEM MIXER, MASTER ANALYZER &amp; INLINE VOCAL RACK</span>
+          <span>LSSP MAIN STUDIO — 6-STEM MIXER, MASTER ANALYZER &amp; VOCAL RACK</span>
           <span>44.1KHZ / 48KHZ</span>
         </div>
       </div>
     </div>
   </div>
+
   <section id="lssp">
     <div class="wrap">
-      <span class="sec-label">WORKSPACE 01 · STEM SEPARATION &amp; ANALYSIS</span>
+      <span class="sec-label">WORKSPACE 01 · STEM SEPARATION &amp; MIXING</span>
       <h2>LSSP — Local Stem Studio</h2>
-      <div class="spec-grid-3">
+      <div class="grid-2">
         <div class="card">
           <img class="card-thumb" src="assets/lssp-analyzer.png" alt="Master Analyzer Close-up">
-          <h3>6-Stem, Key v3.4 &amp; Telemetry</h3>
-          <p id="t-lssp-1">Extracts 6 stems (Vocals, Drums, Bass, Guitar, Piano, Other) with real-time multitrack mixing, plus v3.4 Key &amp; BPM detection powered by RMVPE F0 melody priority, highlight/cadence sampling, and Royal Road progression rules.</p>
+          <h3>6-Stem Split &amp; Key/BPM</h3>
+          <p id="t-lssp-1">Separates Vocals, Drums, Bass, Guitar, Piano, and Other on your local GPU with automatic Key &amp; BPM detection.</p>
         </div>
         <div class="card">
           <img class="card-thumb" src="assets/lssp-meter.png" alt="Dual VU and Stereo Balance Meters">
-          <h3>Analog Master VU &amp; Balance</h3>
-          <p id="t-lssp-2">Dual calibrated Master VU and Stereo Balance meters give immediate visual feedback on output headroom and left-right phase symmetry.</p>
+          <h3>Master VU &amp; Balance</h3>
+          <p id="t-lssp-2">Real-time Master VU and Stereo Balance meters to monitor output headroom and left-right phase at a glance.</p>
         </div>
         <div class="card">
           <img class="card-thumb" src="assets/lssp-rack.png" alt="Stereo Wider Console and Retro Vocal Rack">
-          <h3>Stereo Wider &amp; Inline Rack</h3>
-          <p id="t-lssp-3">Per-stem stereo width knobs with Anti-Clip limiting paired with an inline RMVPE Retro Vocal Rack for instant pitch and timbre previews.</p>
+          <h3>Stereo Wider &amp; Vocal Rack</h3>
+          <p id="t-lssp-3">Adjust per-stem stereo width with anti-clip protection and preview vocal pitch or tone right inside the mixer.</p>
+        </div>
+        <div class="card">
+          <img class="card-thumb" src="assets/lssp-restore.png" alt="AI Stem Restore Modal">
+          <h3>AI Stem Restore</h3>
+          <p id="t-lssp-4">Neural stem restoration powered by PyTorch GPU inference (Resemble-Enhance &amp; SpectralBweNet) with 64-point reference spectral matching.</p>
         </div>
       </div>
     </div>
   </section>
+
   <section id="vrds">
     <div class="wrap">
-      <span class="sec-label purple">WORKSPACE 02 · VOCAL RE-DESIGN &amp; ARRANGEMENT</span>
+      <span class="sec-label purple">WORKSPACE 02 · VOCAL RE-DESIGN</span>
       <h2>VRDS — Vocal Re-Design Studio</h2>
-      <p class="sec-desc" id="t-vrds-desc">An advanced vocal laboratory directly bridged with LSSP via local API (/api/vrs/import-lssp)—no file re-uploading required. Perform pitch correction, AI chorus/harmony generation, gender re-voicing, and 8-bit/backing arrangement in one workspace.</p>
+      <p class="sec-desc" id="t-vrds-desc">Seamlessly bridged with LSSP without re-uploading files. Load vocal stems directly to perform AI voice conversion, pitch tuning, and vocal effects mixing.</p>
       <div class="shot-box" style="margin-bottom:24px">
         <img src="assets/vrds-main.png" alt="VRDS Vocal Studio Screenshot">
         <div class="shot-cap">
-          <span>VRDS — A/B VOCAL TIMELINE, LYRIC SYNC &amp; 9-KNOB VOXBOX CONSOLE</span>
+          <span>VRDS — A/B VOCAL TIMELINE, LYRIC SYNC &amp; VOXBOX CONSOLE</span>
           <span>DIRECT LSSP BRIDGE</span>
         </div>
       </div>
       <div class="grid-2" style="margin-bottom:28px">
         <div class="card">
-          <h3>AI Voice Re-Voicing &amp; RMVPE F0</h3>
-          <p id="t-vrds-1">Load custom AI voice models and perform gender re-voicing with precise Pitch shift, Timbre shaping, and original vocal Protect balancing powered by RMVPE F0 extraction.</p>
+          <h3>AI Voice Re-Voicing</h3>
+          <p id="t-vrds-1">Load custom AI voice models to transform vocal timbre and gender with RMVPE pitch tracking and original tone protection.</p>
         </div>
         <div class="card">
-          <h3>A/B Timeline &amp; Lyric Sync</h3>
-          <p id="t-vrds-2">Compare Original and Target vocal waveforms with real-time lyric sync, AI pitch tuning, smart harmony generation, 8-bit/backing arrangement, and the 9-knob VOXBOX console.</p>
+          <h3>A/B Timeline &amp; VOXBOX</h3>
+          <p id="t-vrds-2">Compare original and processed waveforms side-by-side with lyric sync, pitch editing, and a 9-knob vocal insert console.</p>
         </div>
       </div>
-      <h3 style="font-size:15px;margin:28px 0 12px;color:var(--purple)">VRDS SMART VOCAL HARMONIZER &amp; LOSSLESS PIPELINE</h3>
-      <div class="shot-box" style="margin-bottom:20px">
-        <video class="shot-video" src="assets/harmony.webm" poster="assets/harmony.png" autoplay loop muted playsinline></video>
+      <div class="grid-2">
+        <div class="card">
+          <h3 id="t-vrds-3-t">AI Vocal &amp; Stem Restore</h3>
+          <p id="t-vrds-3-d">Refines tonal balance and recovers subtle harmonic details lost during stem separation, with ongoing tuning for cleaner results.</p>
+        </div>
+        <div class="card">
+          <h3 id="t-vrds-4-t">Bandwidth &amp; Radio-Cut Recovery</h3>
+          <p id="t-vrds-4-d">Integrates VoiceFixer neural restoration to open up narrow, band-limited vocals and restore fuller low-mid body and high air.</p>
+        </div>
+      </div>
+</div>
+  </section>
+
+
+  <section id="harmony">
+    <div class="wrap">
+      <span class="sec-label purple">WORKSPACE 03 · SMART HARMONIZER</span>
+      <h2 id="t-harm-title">4-Part Vocal Harmonizer</h2>
+      <p class="sec-desc" id="t-harm-desc">Automatically generates natural 3rd, octave, and stereo unison backing tracks locked to your song's detected musical key and chord progression.</p>
+      <div class="shot-box" style="margin-bottom:24px">
+        <video id="harmonyVideo" src="assets/harmony.webm" autoplay muted playsinline preload="auto" style="width:100%;display:block;border-radius:10px;background:#0b0d10;"></video>
         <div class="shot-cap">
-          <span>VRDS — SMART VOCAL HARMONIZER</span>
-          <span>CHORD SYNC · MIXED-GENDER VOICING</span>
+          <span>SMART HARMONIZER — KEY-LOCKED 4-PART CHORUS &amp; COMPOSER ARRANGEMENT</span>
+          <span>AUTO KEY / CHORD SYNC</span>
         </div>
       </div>
-      <div class="harm-spec-wrap">
-        <p class="harm-intro" id="t-harm-intro">VRDS — Smart Vocal Harmonizer analyzes your track's key and chord progression to automatically generate up_3rd, down_3rd, auto_5th, and octave harmony tracks with mixed-gender chorus separation and timbre correction.</p>
-        <div class="grid-2" style="margin-top:16px">
-          <div class="card">
-            <h3 id="t-harm-h1">1. Core 6-Stage Auto Engine &amp; Lossless Output Architecture</h3>
-            <ul class="harm-list">
-              <li id="t-harm-b1"><strong>Key &amp; Chord Analysis Engine (v3.4):</strong> Prioritizes vocal melody (RMVPE F0) with highlight/cadence fast sampling and Royal Road progression rules to accurately resolve Major/Minor keys and bar-by-bar chord tones.</li>
-              <li id="t-harm-b2"><strong>Composer-Grade Smart Harmonizer:</strong> Generates up_3rd, down_3rd, auto_5th, and octave parts with chord-tone landing, smooth voice leading, dissonance blocking, and mixed-gender chorus separation &amp; timbre correction.</li>
-              <li id="t-harm-b3"><strong>Section-Based &amp; Backing Arranger:</strong> Restrains chorus in <em>VERSE</em> with phrase-end response echoes, opens into wide 3rd/5th stereo harmonies in <em>CHORUS</em>, and adds velvet sub-octaves and backing arrangements at the climax.</li>
-              <li id="t-harm-b4"><strong>Full-Level Output &amp; Mixer UI Separation:</strong> Exports pure 100% full-level (1.00) WAV/FLAC stems without volume attenuation or panning distortion, applying auto volume/pan balance (ai_vol, ai_pan) exclusively inside the VRDS mixer UI.</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3 id="t-harm-h2">2. Plugin GUI Controls &amp; Architecture</h3>
-            <ul class="harm-list">
-              <li id="t-harm-b5"><strong>Top Bar:</strong> Supports free window dragging, real-time sync across 17 LSSP color themes, 4 factory presets (&lt; / &gt;), permanent SAVE / LOAD user settings, and BYPASS.</li>
-              <li id="t-harm-b6"><strong>Left Panel (KEY &amp; SCALE):</strong> Auto-sets detected key and mode (AUTO · MAJOR/MINOR) upon track load via v3.4 engine, featuring manual key lock plus CORRECTION and HUMANIZE rotary knobs.</li>
-              <li id="t-harm-b7"><strong>Center Hub (HARMONY DIAL &amp; Modes):</strong> Drag or scroll the central ring dial for master harmony mix (0–100%) and DRY/WET balance; switch DUET/TRIO/QUARTET voices, CHOIR/CHORD/OCTAVES styles, and bottom-strip IN/OUT gain &amp; DSP filters.</li>
-              <li id="t-harm-b8"><strong>Right Panel (VOICE CONTROLS &amp; MATRIX):</strong> Fine-tune SPREAD, DETUNE, TIMING JITTER, and GENDER/FORMANT sliders, plus drag individual bars in the 5-channel Volume Matrix (LOW, -3RD, +3RD, +5TH, OCT).</li>
-            </ul>
-          </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 id="t-harm-c1-t">4-Voice Layer Generation</h3>
+          <p id="t-harm-c1-d">Creates High +3rd, Low -3rd, and Stereo Unison L/R layers while referencing underlying chords and formant balance.</p>
         </div>
-      </div>
-      <h3 style="font-size:15px;margin:28px 0 4px;color:var(--purple)">VOXBOX 9-KNOB VOCAL DSP INSERT CONSOLE</h3>
-      <div class="knob-grid">
-        <div class="knob-item"><b>01 / WARM</b><span id="t-k1">Adds analog harmonic saturation and low-mid body to thin vocal recordings.</span></div>
-        <div class="knob-item"><b>02 / CLARITY</b><span id="t-k2">Enhances midrange presence and articulation so vocals cut through dense mixes.</span></div>
-        <div class="knob-item"><b>03 / AIR</b><span id="t-k3">Lifts silky high-frequency sheen without harsh digital brittleness.</span></div>
-        <div class="knob-item"><b>04 / SIB</b><span id="t-k4">Targeted dynamic de-essing to tame sharp 'S' and 'T' sibilance peaks.</span></div>
-        <div class="knob-item"><b>05 / GATE</b><span id="t-k5">Clean noise floor suppression to silence breath noise and room bleed between phrases.</span></div>
-        <div class="knob-item"><b>06 / COMP</b><span id="t-k6">Smooth vocal dynamics leveling for consistent front-and-center presence.</span></div>
-        <div class="knob-item"><b>07 / WIDTH</b><span id="t-k7">Stereo field expansion for lush doubles, choruses, and backing vocal layers.</span></div>
-        <div class="knob-item"><b>08 / SPACE</b><span id="t-k8">Tailored studio ambience and spatial depth tailored specifically for lead vocals.</span></div>
-        <div class="knob-item"><b>09 / HARM</b><span id="t-k9">Blends generated harmony layers naturally beneath the primary vocal track.</span></div>
+        <div class="card">
+          <h3 id="t-harm-c2-t">Section Arrangement (Composer Mode)</h3>
+          <p id="t-harm-c2-d">Reduces backing layers in quieter passages so harmonies enter mainly during louder sections.</p>
+        </div>
       </div>
     </div>
   </section>
+
+  <section id="demos">
+    <div class="wrap">
+      <span class="sec-label">INTERACTIVE SHOWCASE · A/B COMPARISON</span>
+      <h2 id="t-demo-title">Audio Samples — Early Build A/B Test</h2>
+      <p class="sec-desc" id="t-demo-desc">Switch seamlessly between the original dry vocal and the processed VRDS / Harmonizer output in real time.</p>
+
+      <div class="grid-2 demo-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+        <div class="card demo-card" data-dry="assets/demos/demo1_dry.ogg" data-wet="assets/demos/demo1_wet.ogg">
+          <div class="demo-head">
+            <span class="demo-tag">DEMO 01 · 6-STEM SEPARATION</span>
+            <span class="demo-status">READY</span>
+          </div>
+          <h3 id="t-d1-t">Vocal Stem Separation</h3>
+          <p id="t-d1-d">Original full mix (DRY) compared with the separated vocal stem (WET) from the local model.</p>
+          <div class="ab-controls">
+            <button type="button" class="ab-btn active" data-mode="dry">DRY (Original)</button>
+            <button type="button" class="ab-btn" data-mode="wet">WET (Isolated Vocal)</button>
+            <button type="button" class="ab-play">▶ Play</button>
+          </div>
+          <div class="ab-bar-wrap"><div class="ab-bar-fill"></div></div>
+          <div class="ab-time"><span>00:00</span><span>00:00</span></div>
+        </div>
+
+        <div class="card demo-card" data-dry="assets/demos/demo2_dry.ogg" data-wet="assets/demos/demo2_wet.ogg">
+          <div class="demo-head">
+            <span class="demo-tag">DEMO 02 · SMART HARMONIZER</span>
+            <span class="demo-status">READY</span>
+          </div>
+          <h3 id="t-d2-t">4-Part Chorus Layering</h3>
+          <p id="t-d2-d">The separated vocal from Demo 01 (DRY) with generated 3rd and unison chorus tracks added (WET).</p>
+          <div class="ab-controls">
+            <button type="button" class="ab-btn active" data-mode="dry">DRY (Original)</button>
+            <button type="button" class="ab-btn" data-mode="wet">WET (Harmonized)</button>
+            <button type="button" class="ab-play">▶ Play</button>
+          </div>
+          <div class="ab-bar-wrap"><div class="ab-bar-fill"></div></div>
+          <div class="ab-time"><span>00:00</span><span>00:00</span></div>
+        </div>
+
+        <div class="card demo-card" data-dry="assets/demos/demo3_dry.ogg" data-wet="assets/demos/demo3_wet.ogg">
+          <div class="demo-head">
+            <span class="demo-tag">DEMO 03 · AI VOICE RE-VOICING</span>
+            <span class="demo-status">READY</span>
+          </div>
+          <h3 id="t-d3-t">Voice Timbre &amp; Pitch Shift (+5 Semitones)</h3>
+          <p id="t-d3-d">Original male vocal (DRY) processed with a female voice model at +5 semitones (WET).</p>
+          <div class="ab-controls">
+            <button type="button" class="ab-btn active" data-mode="dry">DRY (Original)</button>
+            <button type="button" class="ab-btn" data-mode="wet">WET (Re-Voiced)</button>
+            <button type="button" class="ab-play">▶ Play</button>
+          </div>
+          <div class="ab-bar-wrap"><div class="ab-bar-fill"></div></div>
+          <div class="ab-time"><span>00:00</span><span>00:00</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="specs">
     <div class="wrap">
-      <span class="sec-label">WORKFLOW &amp; TECHNICAL SPECIFICATIONS</span>
-      <h2>End-to-end local audio engineering.</h2>
-      <p class="sec-desc" id="t-feat-desc">Two dedicated workspaces—LSSP (separation &amp; analysis) and VRDS (vocal re-design &amp; arrangement)—bridged into one deterministic local pipeline.</p>
+      <span class="sec-label">WORKFLOW &amp; OVERVIEW</span>
+      <h2>Simple 4-step local workflow.</h2>
+      <p class="sec-desc" id="t-feat-desc">From stem separation to vocal re-voicing and lossless export — everything stays offline on your PC.</p>
       <div class="steps">
-        <div class="step"><b>01</b><span>Import</span><small id="t-s1">Load local audio &amp; run RMVPE F0 priority Key/BPM analysis</small></div>
-        <div class="step"><b>02</b><span>Separate</span><small id="t-s2">Extract 6 isolated stems &amp; mix in real time on local GPU</small></div>
-        <div class="step"><b>03</b><span>Re-Design</span><small id="t-s3">Direct-bridge to VRDS for harmony, re-voicing &amp; arrangement</small></div>
-        <div class="step"><b>04</b><span>Export</span><small id="t-s4">Render 100% full-level (1.00) WAV/FLAC stems or master mixdowns</small></div>
+        <div class="step"><b>01</b><span>Import</span><small id="t-s1">Drop any audio file and auto-detect Key &amp; BPM</small></div>
+        <div class="step"><b>02</b><span>Separate</span><small id="t-s2">Split into 6 stems and balance levels in real time</small></div>
+        <div class="step"><b>03</b><span>Re-Design</span><small id="t-s3">Send vocals to VRDS for AI voice conversion &amp; FX</small></div>
+        <div class="step"><b>04</b><span>Export</span><small id="t-s4">Render lossless WAV or FLAC stems and mixdowns</small></div>
       </div>
-      <table class="tech-table">
-        <tr><th>AUDIO ENGINE</th><td id="t-tb1">44.1kHz / 48kHz floating-point DSP pipeline with Anti-Clip master limiter</td></tr>
-        <tr><th>STEM &amp; KEY ENGINE</th><td id="t-tb2">6-Stem separation (Vocals, Drums, Bass, Guitar, Piano, Other) + RMVPE F0 priority Key engine (v3.4)</td></tr>
-        <tr><th>HARMONY &amp; RE-VOICE</th><td id="t-tb3">Smart Harmonizer (up_3rd, down_3rd, auto_5th, octave, mixed-gender), Gender Re-Voicing &amp; 8-bit/Backing Arranger</td></tr>
-        <tr><th>LOSSLESS PIPELINE</th><td id="t-tb4">100% full-level (1.00) unprocessed WAV/FLAC output + separated VRDS mixer UI (ai_vol, ai_pan) automation</td></tr>
-        <tr><th>LOCAL BRIDGE &amp; GPU</th><td id="t-tb5">Zero-reupload LSSP → VRDS API bridge &amp; 100% offline NVIDIA CUDA GPU acceleration</td></tr>
-        <tr><th>ARCHITECTURE</th><td id="t-tb6">Python local DSP backend (server.py, py_modules) + Web multitrack DAW UI (vrs-studio.js)</td></tr>
-      </table>
-      <div class="os-box">
-        <h3 id="t-os-title">Open-Source Architecture &amp; License Compliance</h3>
-        <p id="t-os-desc">LSSP and VRDS are built on top of vetted open-source AI and audio processing foundations (including neural source separation models, RMVPE pitch estimation, and FFmpeg audio codecs), combining a Python local DSP backend with a web-based multitrack DAW interface. All upstream open-source licenses, attributions, and copyright notices are strictly respected and bundled with every distribution.</p>
+      <div class="os-box" style="margin-top:24px">
+        <h3 id="t-os-title">Open-Source Foundations</h3>
+        <p id="t-os-desc">Built on vetted open-source audio and AI libraries (neural source separation, RMVPE pitch estimation, and FFmpeg) with full upstream license compliance.</p>
       </div>
     </div>
   </section>
+
   <section id="download">
     <div class="wrap">
       <span class="sec-label">RELEASE STATUS</span>
-      <h2>Ready when it's solid.</h2>
+      <h2>Coming Soon for Windows.</h2>
       <div class="dl-box">
         <div>
-          <p class="sec-desc" style="margin-bottom:0" id="t-dl-desc">Core DSP, RVC re-voicing, and Smart Harmonizer integration are complete. Currently finalizing performance optimization and GPU memory tuning for the first Windows release.</p>
-          <div class="build-progress" data-target="92">
-            <div class="bp-head">
-              <span class="bp-title">WINDOWS DESKTOP BUILD PROGRESS</span>
-              <span class="bp-pct">0%</span>
-            </div>
-            <div class="bp-track"><div class="bp-fill"><span class="bp-glow"></span></div></div>
-            <div class="bp-milestones">
-              <div class="bp-row done"><span class="bp-icon">✓</span><span>Core DSP: 6-Stem, Key Engine v3.4, Pitch &amp; De-Reverb</span></div>
-              <div class="bp-row done"><span class="bp-icon">✓</span><span>Studio UI &amp; Engines: VRDS, RVC Re-Voicing &amp; Smart Harmonizer</span></div>
-              <div class="bp-row active"><span class="bp-icon">●</span><span>In Progress: Performance Optimization &amp; GPU Memory Tuning (92%)</span></div>
-              <div class="bp-row pending"><span class="bp-icon">○</span><span>Next: Installer Packaging &amp; Public Release</span></div>
-            </div>
-          </div>
-          <span class="btn-secondary" style="display:inline-block;opacity:.7;cursor:default">Windows Build — Coming Soon</span>
+          <p class="sec-desc" style="margin-bottom:16px" id="t-dl-desc">We are putting the final touches on the Windows desktop installer. Public download will open here soon.</p>
+          <span class="btn-secondary" style="display:inline-block;opacity:.75;cursor:default">Windows Build — Coming Soon</span>
         </div>
         <div class="meta-list">
           <div><span>Platform</span><strong>Windows 10 / 11 (64-bit)</strong></div>
           <div><span>Compute</span><strong>Local GPU (CUDA) / CPU</strong></div>
-          <div><span>Included</span><strong>LSSP + VRDS Suite</strong></div>
-          <div><span>Licenses</span><strong>Open-Source Compliant</strong></div>
+          <div><span>Suite</span><strong>LSSP + VRDS Desktop</strong></div>
+          <div><span>Output</span><strong>WAV / FLAC Lossless</strong></div>
         </div>
       </div>
     </div>
   </section>
+
   <section id="support" style="border-bottom:0">
     <div class="wrap">
       <span class="sec-label">SUPPORT DEVELOPMENT</span>
       <h2>Keep independent audio tools growing.</h2>
-      <p class="sec-desc" id="t-sup-desc">LSSP and VRDS are independently engineered without subscription paywalls. Your support directly funds GPU testing, DSP research, and ongoing updates.</p>
+      <p class="sec-desc" id="t-sup-desc">LSSP and VRDS are independently developed without subscription paywalls. Your voluntary support helps fund GPU testing and updates.</p>
       <div class="support-grid">
         <div class="tier">
           <div>
             <span class="tier-tag">TIER 01</span>
-            <h3>Coffee &amp; Late-Night Coding</h3>
+            <h3>Coffee &amp; Coding</h3>
             <span class="price">$5 USD</span>
-            <p id="t-tier1">Fuel final performance optimization and UI polish for upcoming beta releases.</p>
+            <p id="t-tier1">Support ongoing UI polish and bug fixes.</p>
           </div>
           <a href="https://paypal.me/47459745/5" target="_blank" rel="noopener noreferrer" class="tier-btn">PayPal / Card ($5) →</a>
         </div>
@@ -213,27 +254,28 @@
             <span class="tier-tag">TIER 02 · POPULAR</span>
             <h3>Studio Backer</h3>
             <span class="price">$15 USD</span>
-            <p id="t-tier2">Support continuous DSP engineering, early test builds, and priority feature feedback.</p>
+            <p id="t-tier2">Support cross-GPU testing and feature updates.</p>
           </div>
           <a href="https://paypal.me/47459745/15" target="_blank" rel="noopener noreferrer" class="tier-btn">PayPal / Card ($15) →</a>
         </div>
         <div class="tier">
           <div>
             <span class="tier-tag">TIER 03</span>
-            <h3>GPU &amp; Model Research</h3>
+            <h3>GPU &amp; Research</h3>
             <span class="price">$50+ USD</span>
-            <p id="t-tier3">Directly fund local GPU hardware benchmarks, model optimization, and open-source integration.</p>
+            <p id="t-tier3">Fund local GPU benchmarks and audio engine R&amp;D.</p>
           </div>
           <a href="https://paypal.me/47459745/50" target="_blank" rel="noopener noreferrer" class="tier-btn">PayPal / Card ($50) →</a>
         </div>
       </div>
+      <p class="notice" id="t-sup-note">* All contributions are voluntary donations to support independent development and do not constitute a commercial purchase or license fee.</p>
     </div>
   </section>
 </main>
 <footer>
   <div class="wrap" style="width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
     <span>LSSP &amp; VRDS PROJECT — INDEPENDENT AUDIO TOOLS</span>
-    <span>© <span id="yr"></span> LSSP</span>
+    <span>© <span id="yr"></span> 회사원 (LSSP)</span>
   </div>
 </footer>
 <script src="js/lang-ko.js"></script>

@@ -4,6 +4,7 @@
 header{position:sticky;top:0;z-index:20;background:rgba(17,18,20,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav-bar{height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{font-weight:700;font-size:15px;letter-spacing:1px;display:flex;align-items:center;gap:10px}
+.logo img{width:150px;height:64px;margin-left:-10px}
 .logo span{font:11px var(--mono);color:var(--accent);border:1px solid #6b5b42;padding:2px 6px;border-radius:4px}
 .nav-links{display:flex;gap:24px;font-size:13px;color:var(--muted)}
 .nav-links a:hover{color:var(--text)}
@@ -92,3 +93,22 @@ footer{padding:32px 0;font:12px var(--mono);color:var(--muted);display:flex;just
 
 body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
 img,video{-webkit-user-drag:none;user-drag:none;pointer-events:none}
+/* === HARMONIZER & A/B AUDIO DEMO PLAYER === */
+.demo-card { display: flex; flex-direction: column; gap: 10px; }
+.demo-head { display: flex; justify-content: space-between; align-items: center; }
+.demo-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--purple, #a78bfa); }
+.demo-status { font-size: 10px; padding: 2px 7px; border-radius: 99px; background: rgba(167,139,250,0.14); color: #c4b5fd; border: 1px solid rgba(167,139,250,0.3); }
+.demo-status.is-empty { background: rgba(148,163,184,0.1); color: #94a3b8; border-color: rgba(148,163,184,0.2); }
+.ab-controls { display: flex; gap: 6px; align-items: center; margin-top: 4px; flex-wrap: wrap; }
+.ab-btn { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: #cbd5e1; font-size: 11px; font-weight: 600; padding: 6px 10px; border-radius: 6px; cursor: pointer; transition: all .15s; }
+.ab-btn.active[data-mode="dry"] { background: rgba(56,189,248,0.18); border-color: #38bdf8; color: #e0f2fe; }
+.ab-btn.active[data-mode="wet"] { background: rgba(168,85,247,0.24); border-color: #a855f7; color: #f3e8ff; }
+.ab-play { margin-left: auto; background: linear-gradient(135deg, #6366f1, #8b5cf6); border: none; color: #fff; font-size: 11px; font-weight: 700; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+.ab-play:disabled { opacity: 0.45; cursor: not-allowed; }
+.ab-bar-wrap { width: 100%; height: 6px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; cursor: pointer; }
+.ab-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #38bdf8, #a855f7); transition: width 0.08s linear; }
+.ab-time { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; font-variant-numeric: tabular-nums; }
+
+#harmonyVideo { image-rendering: -webkit-optimize-contrast; transform: translateZ(0); }
+
+footer { font-family: 'Segoe UI', Arial, sans-serif; letter-spacing: 0.04em; }
