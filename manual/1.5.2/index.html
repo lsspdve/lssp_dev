@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LSSP &amp; VRDS v1.5.2 User Manual</title>
+<meta name="description" content="LSSP &amp; VRDS v1.5.2 사용자 매뉴얼 · User manual">
+<link rel="icon" type="image/x-icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body class="lang-ko">
+<header class="top">
+  <div class="wrap bar">
+    <a href="../../index.html" class="logo" aria-label="LSSP &amp; VRDS Home"><img src="../../assets/logo.svg" alt="LSSP" width="150" height="64"></a>
+    <span class="ver">MANUAL v1.5.2</span>
+    <div class="bar-right">
+      <a href="../../index.html" class="home"><span class="ko">홈페이지</span><span class="en">Home</span></a>
+      <button type="button" id="langBtn" class="btn-lang" title="Switch Language (EN / KO)"><span class="ko flag"><svg width="16" height="11" viewBox="0 0 30 20" style="border-radius:1.5px;flex-shrink:0"><rect width="30" height="20" fill="#fff"/><g transform="translate(15,10)"><circle r="5" fill="#cd2e3a"/><path d="M0,0 A2.5,2.5 0 0,1 5,0 A5,5 0 0,1 -5,0 A2.5,2.5 0 0,0 0,0 Z" fill="#0047a0"/><g stroke="#111" stroke-width="0.95"><g transform="rotate(-33.7)"><path d="M-9.2,-2.2 V2.2 M-7.7,-2.2 V2.2 M-6.2,-2.2 V2.2"/><path d="M6.2,-2.2 V-0.3 M6.2,0.3 V2.2 M7.7,-2.2 V-0.3 M7.7,0.3 V2.2 M9.2,-2.2 V-0.3 M9.2,0.3 V2.2"/></g><g transform="rotate(33.7)"><path d="M-9.2,-2.2 V2.2 M-7.7,-2.2 V-0.3 M-7.7,0.3 V2.2 M-6.2,-2.2 V2.2"/><path d="M6.2,-2.2 V-0.3 M6.2,0.3 V2.2 M7.7,-2.2 V2.2 M9.2,-2.2 V-0.3 M9.2,0.3 V2.2"/></g></g></g></svg></span><span class="en flag"><svg width="15" height="11" viewBox="0 0 15 11" style="border-radius:1.5px;flex-shrink:0"><rect width="15" height="11" fill="#b22234"/><path d="M0 2.2h15M0 4.4h15M0 6.6h15M0 8.8h15" stroke="#fff" stroke-width="1.1"/><rect width="7" height="6" fill="#3c3b6e"/></svg></span><span class="ko">KO</span><span class="en">EN</span></button>
+    </div>
+  </div>
+</header>
+<div class="wrap layout">
+  <aside class="side">
+    <input type="search" id="searchInput" class="search" aria-label="Search">
+    <details class="toc" id="toc" open>
+      <summary><span class="ko">목차</span><span class="en">Contents</span></summary>
+    <div class="nav-grp"><span class="ko">실전 가이드</span><span class="en">PRACTICAL GUIDE</span></div>
+    <nav class="nav-list">
+      <a href="#sec-wf" class="nav-item"><span class="ko">0. 상황별 실전 작업 순서</span><span class="en">0. Step-by-Step Workflows</span></a>
+    </nav>
+    <div class="nav-grp"><span class="ko">기능별 정밀 매뉴얼</span><span class="en">FEATURE REFERENCE</span></div>
+    <nav class="nav-list">
+      <a href="#sec-lssp" class="nav-item"><span class="ko">1. LSSP 메인 &amp; 무왜곡 믹스다운</span><span class="en">1. LSSP Main &amp; Clean Mixdown</span></a>
+      <a href="#sec-restore" class="nav-item"><span class="ko">2. AI 복원 &amp; Match Render</span><span class="en">2. AI Restore &amp; Match Render</span></a>
+      <a href="#sec-swc" class="nav-item"><span class="ko">3. SWC 스테레오 와이더 콘솔</span><span class="en">3. SWC Stereo Wider Console</span></a>
+      <a href="#sec-vvc" class="nav-item"><span class="ko">4. VVC 보컬 채널 스트립 (9노브)</span><span class="en">4. VVC Vocal Strip (9-Knob)</span></a>
+      <a href="#sec-harm" class="nav-item"><span class="ko">5. 스마트 하모나이저 &amp; 가사 연동</span><span class="en">5. Smart Harmonizer &amp; Lyrics</span></a>
+      <a href="#sec-rvr" class="nav-item"><span class="ko">6. RVR 보컬 변환 &amp; 모델 학습</span><span class="en">6. RVR Voice Convert &amp; Train</span></a>
+      <a href="#sec-edit" class="nav-item"><span class="ko">7. 타임라인 편집 &amp; 단축키</span><span class="en">7. Timeline &amp; Shortcuts</span></a>
+    </nav>
+    <div class="nav-grp"><span class="ko">문제 해결</span><span class="en">SUPPORT</span></div>
+    <nav class="nav-list">
+      <a href="#sec-faq" class="nav-item"><span class="ko">8. 증상별 트러블슈팅 (FAQ)</span><span class="en">8. Troubleshooting (FAQ)</span></a>
+    </nav>
+    </details>
+  </aside>
+  <main class="main">
+    <div class="hero">
+      <h1><span class="ko">LSSP &amp; VRDS v1.5.2 정식 사용자 매뉴얼</span><span class="en">LSSP &amp; VRDS v1.5.2 Official User Manual</span></h1>
+      <p><span class="ko">각 도구의 동작 원리, 화면 구성, 상황별 작업 순서·권장 수치·트러블슈팅을 정리한 종합 레퍼런스입니다. (이미지를 클릭하면 크게 확대됩니다)</span><span class="en">A complete studio reference covering operating principles, UI layouts, workflows, and troubleshooting. (Click any image to zoom)</span></p>
+    </div>
+
+    <section id="sec-wf">
+      <div class="sec-title"><span class="ko">0. 상황별 실전 작업 순서 (Workflow)</span><span class="en">0. Step-by-Step Practical Workflows</span></div>
+      <div class="wf-box">
+        <div class="wf-title"><span class="ko">시나리오 A. 음원 분리 후 열화된 보컬을 살려 깔끔한 MR/보컬 믹스 뽑기</span><span class="en">Scenario A. Restoring Separated Vocals &amp; Exporting a Clean Mix</span></div>
+        <div class="wf-steps">
+          <div class="wf-step"><span class="step-num">STEP 1</span><span><span class="ko">상단에서 음원을 불러와 <b>AI 스템 분리</b>를 실행합니다. 분리 완료 시 BPM과 조성(Key)이 자동 분석됩니다.</span><span class="en">Load audio at the top and run <b>AI Stem Separation</b>. BPM and Key are analyzed automatically.</span></span></div>
+          <div class="wf-step"><span class="step-num">STEP 2</span><span><span class="ko">보컬에 물빠진 소리가 있다면 <b>AI RESTORE</b> 또는 VRDS 좌측 <b>MATCH RENDER</b>(레퍼런스 매칭)로 배음과 선명도를 복원합니다.</span><span class="en">Use <b>AI RESTORE</b> or VRDS <b>MATCH RENDER</b> to reconstruct lost vocal harmonics and clarity.</span></span></div>
+          <div class="wf-step"><span class="step-num">STEP 3</span><span><span class="ko"><b>SWC</b> 전원을 켜면 실시간 오토 게인(-1.0 dBFS)이 작동합니다. 보컬은 90~100%, 기타·피아노는 115~135%로 넓힙니다.</span><span class="en">Turn ON <b>SWC</b> for live -1.0 dBFS auto-gain. Keep vocals at 90–100% and widen guitar/piano to 115–135%.</span></span></div>
+          <div class="wf-step"><span class="step-num">STEP 4</span><span><span class="ko"><b>MIXDOWN</b>을 누르면 찌그러짐 없이 모니터링과 동일한 음량의 WAV가 출력됩니다.</span><span class="en">Click <b>MIXDOWN</b> to export a clean WAV matching your exact monitoring level.</span></span></div>
+        </div>
+      </div>
+      <div class="wf-box">
+        <div class="wf-title"><span class="ko">시나리오 B. 브레시(공기 반 소리 반) 감성 보컬에 가사 연동 코러스 입히기</span><span class="en">Scenario B. Adding Lyrics-Synced Harmonies to Breathy Vocals</span></div>
+        <div class="wf-steps">
+          <div class="wf-step"><span class="step-num">STEP 1</span><span><span class="ko">VRDS 보컬 랩 좌측 <b>LYRICS</b> 창에 가사가 동기화된 상태에서 하모나이저를 열고 <b>엔진 A(보코더)</b>를 선택합니다.</span><span class="en">In VRDS Vocal Lab with <b>LYRICS</b> synced on the left, open the Harmonizer and select <b>Engine A (Vocoder)</b>.</span></span></div>
+          <div class="wf-step"><span class="step-num">STEP 2</span><span><span class="ko"><b>PHRASE LOCK</b>이 켜져 있는지 확인하고, 링 휠로 후렴 진입 마디를 지정하고 <b>GENERATE</b>를 누릅니다.</span><span class="en">Check that <b>PHRASE LOCK</b> is on, set chorus lead-in bars via the Ring Wheel, and click <b>GENERATE</b>.</span></span></div>
+          <div class="wf-step"><span class="step-num">STEP 3</span><span><span class="ko">VVC의 <b>HARM</b> 노브로 코러스 볼륨을 리드보다 -8 ~ -12 dB 낮추고, 리드 보컬은 <b>SIB</b>와 <b>SPACE</b>로 자연스럽게 다듬습니다.</span><span class="en">Use the VVC <b>HARM</b> knob to set the chorus -8 to -12 dB under the lead, then smooth the lead vocal with <b>SIB</b> and <b>SPACE</b>.</span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-lssp">
+      <div class="sec-title"><span class="ko">1. LSSP 메인 스튜디오 &amp; 무왜곡 믹스다운</span><span class="en">1. LSSP Main Studio &amp; Distortion-Free Mixdown</span></div>
+      <div class="shot-box">
+        <a class="zoom" href="images/01_lssp_studio.webp"><img src="images/01_lssp_studio.webp" width="2377" height="1384" alt="LSSP Main Studio"></a>
+        <div class="shot-cap"><span><span class="ko"><b>[화면 안내]</b> 상단 32밴드 스펙트럼 미터 · 중앙 6스템 파형 및 툴바(AI RESTORE / MIXDOWN) · 하단 SWC &amp; RVR 랙</span><span class="en"><b>[Overview]</b> Top 32-Band Spectrum · Center 6-Stem Waveforms &amp; Toolbar (AI RESTORE / MIXDOWN) · Bottom SWC &amp; RVR Racks</span></span><span><span class="ko">🔍 클릭 시 확대</span><span class="en">🔍 Click to Zoom</span></span></div>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-hd"><span class="card-title"><span class="ko">AI 스템 분리 &amp; 자동 분석</span><span class="en">AI Stem Split &amp; Auto Analysis</span></span><span class="tag">6-STEM AI</span></div>
+          <p><span class="ko">음원을 Vocals, Drums, Bass, Guitar, Piano, Other 6트랙으로 분리하며 BPM과 조성(Key)을 자동 추출합니다.</span><span class="en">Splits audio into 6 stems (Vocals, Drums, Bass, Guitar, Piano, Other) and detects BPM &amp; Key automatically.</span></p>
+        </div>
+        <div class="shot-box" style="margin-bottom:4px;"><a class="zoom" href="images/08_lssp_chorus_import.webp"><img src="images/08_lssp_chorus_import.webp" width="2445" height="1327" alt="LSSP VRDS Chorus Import" loading="lazy"></a><div class="shot-cap"><span><span class="ko"><b>[VRDS 코러스 트리 가져오기]</b> LSSP 트랙 우클릭으로 6스템 아래에 <code>CHORUS TREE</code> 4트랙(위 3도 · 아래 3도 · 유니즌 L/R)이 들어온 화면</span><span class="en"><b>[Import VRDS Chorus Tree]</b> Right-clicking an LSSP track adds the <code>CHORUS TREE</code> with 4 tracks (+3rd · -3rd · Unison L/R) below the 6 stems</span></span><span><span class="ko">🔍 클릭 시 확대</span><span class="en">🔍 Click to Zoom</span></span></div></div><div class="card"><div class="card-hd"><span class="card-title"><span class="ko">VRDS 코러스 트리 가져오기 (트랙 우클릭)</span><span class="en">Import VRDS Chorus Tree (Right-Click)</span></span><span class="tag green">LSSP ↔ VRDS</span></div>
+          <p><span class="ko">VRDS에서 만든 코러스를 LSSP로 바로 불러옵니다. LSSP 트랙 목록에서 <b>우클릭 → VRDS 코러스 트리 가져오기</b>를 고르면, VRDS의 <code>CHORUS TREE</code>가 성부별 트랙 그대로 LSSP 아래에 추가됩니다. 지금 LSSP에 열린 곡의 코러스만 가져오고, VRDS 코러스가 다른 곡 것이면 가져오지 않고 알려 줍니다. 다시 가져오면 전에 가져온 성부만 새것으로 바뀝니다.</span><span class="en">Bring the chorus you made in VRDS straight into LSSP. <b>Right-click</b> an LSSP track and choose <b>Import VRDS Chorus Tree</b>: the VRDS <code>CHORUS TREE</code> is added below as one track per voice part. Only the chorus of the song open in LSSP is imported; if the VRDS chorus belongs to another song, you are told and nothing is imported. Importing again replaces only the parts imported before.</span></p>
+        </div>
+        <div class="card">
+          <div class="card-hd"><span class="card-title"><span class="ko">무왜곡 피크 믹스다운</span><span class="en">Distortion-Free Peak Mixdown</span></span><span class="tag gold">-1.0 dBFS PEAK</span></div>
+          <p><span class="ko">파형 찌그러짐(클리핑) 없이 최대 피크가 -1.0 dBFS에 닿을 때까지만 순수 게인업합니다. SWC 전원이 꺼져(BYP) 있으면 원본(0.0 dB) 그대로 출력됩니다.</span><span class="en">Applies pure linear gain up to -1.0 dBFS peak without clipping. Exports at 0.0 dB unity when SWC is OFF (BYP).</span></p>
+        </div>
+        <div class="card">
+          <div class="card-hd"><span class="card-title"><span class="ko">작업 저장 · 불러오기 (풋바 디스크 버튼)</span><span class="en">Save / Load Work (Footer Disk Button)</span></span><span class="tag green">SAVE</span></div>
+          <p><span class="ko">아래 플레이어 바의 <b>디스크 버튼</b>을 누르면 지금 작업이 저장됩니다. 곡 하나에 저장본 하나이고, LSSP 스템 믹서와 VRDS(보컬·코러스·가사)가 함께 저장됩니다. LSSP와 VRDS에 서로 다른 곡이 열려 있으면 각자 자기 곡에 저장되고, 비어 있는 쪽은 예전 저장본을 그대로 둡니다. 디스크 버튼 옆 목록의 <b>저장한 작업</b>에서 <b>불러오기</b>를 누르면 되돌아오며, 화면에 저장 안 한 작업이 있으면 먼저 저장할지 묻습니다. 스템 분리 중에는 저장할 수 없습니다.</span><span class="en">Click the <b>disk button</b> in the bottom player bar to save the current work. Each song has one save, holding both the LSSP stem mixer and VRDS (vocals, chorus, lyrics). If LSSP and VRDS have different songs open, each is saved to its own song, and an empty side keeps its earlier save. Pick <b>Load</b> under <b>SAVED WORK</b> next to the disk to restore it; if the screen has unsaved work, you are asked whether to save first. Saving is not available while stems are being separated.</span></p>
+        </div>
+        <div class="card">
+          <div class="card-hd"><span class="card-title"><span class="ko">여러 트랙 볼륨 함께 조절</span><span class="en">Linked Volume for Multiple Tracks</span></span><span class="tag">MULTI SELECT</span></div>
+          <p><span class="ko">트랙 줄을 <b>Ctrl+클릭</b>하면 하나씩 더하거나 빼고, <b>Shift+클릭</b>하면 처음 고른 줄부터 거기까지 한꺼번에 고릅니다. 그냥 클릭하면 하나만, 빈 곳을 클릭하면 선택이 풀립니다. 고른 트랙 중 하나의 볼륨을 움직이면(트랙 줄 페이더, F3 믹서, 마우스 휠) 나머지도 서로의 음량 차이(dB)를 지키며 함께 움직입니다. 끝까지 내렸다 올려도 맞춰 둔 비율이 그대로 돌아옵니다. LSSP와 VRDS 모두에서 쓸 수 있고, 여러 줄을 고른 채 Del을 누르면 한 번에 지웁니다.</span><span class="en"><b>Ctrl+click</b> track rows to add or remove them one by one, and <b>Shift+click</b> to select a range from the first row. A plain click selects one row; clicking empty space clears the selection. Moving the volume of any selected track (row fader, F3 mixer, mouse wheel) moves the others too, keeping their dB differences. Pulling all the way down and back up restores the balance you set. Works in both LSSP and VRDS; press Del with several rows selected to delete them together.</span></p>
+        </div>
+      </div>
+    </section>
+    <section id="sec-restore">
+      <div class="sec-title"><span class="ko">2. AI 복원 &amp; Vocal Match Unit (MATCH RENDER)</span><span class="en">2. AI Restore &amp; Vocal Match Unit (MATCH RENDER)</span></div>
+      <p class="sec-desc"><span class="ko">스템 분리로 깎여나간 보컬 배음을 복원하거나, 깨끗한 레퍼런스 트랙의 톤·음질을 분석해 이식하는 보정 시스템입니다.</span><span class="en">Reconstructs vocal harmonics lost during stem separation or transfers the tonal profile of a clean reference track.</span></p>
+      <div class="shot-box">
+        <a class="zoom" href="images/02b_ref_mastering.webp"><img src="images/02b_ref_mastering.webp" width="919" height="547" alt="LSSP Reference Mastering &amp; Restore" loading="lazy"></a>
+        <div class="shot-cap"><span><span class="ko"><b>[AI RESTORE 팝업]</b> 스펙트럼 매칭 커브 · Warm/Balanced/Open · HARMONIC AIR / DE-ARTIFACT / STEREO FIELD</span><span class="en"><b>[AI RESTORE Modal]</b> Spectrum Matching Curve · Warm/Balanced/Open · HARMONIC AIR / DE-ARTIFACT / STEREO FIELD</span></span><span><span class="ko">🔍 클릭 시 확대</span><span class="en">🔍 Click to Zoom</span></span></div>
+      </div>
+      <div class="split-media">
+        <div class="shot-box">
+          <a class="zoom" href="images/02_vocal_match.webp"><img src="images/02_vocal_match.webp" width="306" height="988" alt="Vocal Match Unit" loading="lazy"></a>
+          <div class="shot-cap"><span><b>MATCH RENDER</b> (9노브)</span><span><span class="ko">🔍 확대</span><span class="en">🔍 Zoom</span></span></div>
+        </div>
+        <div class="card-grid" style="grid-template-columns: 1fr;">
+          <div class="card">
+            <div class="card-hd"><span class="card-title"><span class="ko">원클릭 AI RESTORE (스튜디오 상단)</span><span class="en">One-Click AI RESTORE (Studio Toolbar)</span></span><span class="tag green">AUTO FIX</span></div>
+            <p><span class="ko">스튜디오 상단 <code>AI RESTORE</code> 버튼을 누르면 3kHz~12kHz 구간의 성대 배음과 숨소리 결을 자동 재합성하고 반주 새어듦(Bleed)을 정리합니다.</span><span class="en">Clicking <code>AI RESTORE</code> on the main toolbar reconstructs 3kHz–12kHz harmonics and cleans up background bleed automatically.</span></p>
+          </div>
+          <div class="card">
+            <div class="card-hd"><span class="card-title"><span class="ko">MATCH RENDER · AUTO MATCH vs MANUAL (VRDS 좌측)</span><span class="en">MATCH RENDER · AUTO MATCH vs MANUAL (VRDS Left)</span></span><span class="tag gold">REFERENCE AI</span></div>
+            <p><span class="ko"><b>DROP REFERENCE TRACK</b>에 목표 보컬 음원을 넣으면 음색 커브와 다이내믹을 분석합니다.<br>• <b>AUTO MATCH:</b> 레퍼런스 음질에 맞춰 9개 파라미터를 자동 세팅합니다.<br>• <b>MANUAL (9노브):</b> <code>NATURAL</code>(자연스러움), <code>BODY</code>(중저역 두께), <code>CLARITY</code>(가사 명료도), <code>AIR</code>(초고역 개방감), <code>BREATH</code>(숨소리 보존), <code>SIBILANCE</code>(치찰음 억제), <code>UPSCALE</code>(고역 해상도 복원), <code>WIDTH</code>(스테레오 폭), <code>GATE</code>(무음 노이즈 컷)를 직접 미세 조정합니다.</span><span class="en">Drop a target vocal into <b>DROP REFERENCE TRACK</b> to analyze its tonal profile.<br>• <b>AUTO MATCH:</b> Auto-calibrates all 9 parameters to match the reference.<br>• <b>MANUAL (9 Knobs):</b> Fine-tune <code>NATURAL</code>, <code>BODY</code>, <code>CLARITY</code>, <code>AIR</code>, <code>BREATH</code>, <code>SIBILANCE</code>, <code>UPSCALE</code>, <code>WIDTH</code>, and <code>GATE</code>.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-swc">
+      <div class="sec-title"><span class="ko">3. SWC (Stereo Wider Console)</span><span class="en">3. SWC (Stereo Wider Console)</span></div>
+      <div class="shot-box">
+        <a class="zoom" href="images/03_swc_console.webp"><img src="images/03_swc_console.webp" width="2223" height="96" alt="SWC Console" loading="lazy"></a>
+        <div class="shot-cap"><span><span class="ko"><b>[SWC 랙]</b> 좌측 전원 스위치 · 스템별 스테레오 폭 노브(0~150%) · 중앙 44.1/48kHz &amp; RST · 우측 MASTER VU / BALANCE 미터</span><span class="en"><b>[SWC Rack]</b> Left Power Switch · Per-Stem Width Knobs (0–150%) · Center 44.1/48kHz &amp; RST · Right MASTER VU / BALANCE Meters</span></span><span><span class="ko">🔍 클릭 시 확대</span><span class="en">🔍 Click to Zoom</span></span></div>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-hd"><span class="card-title"><span class="ko">전원 스위치 &amp; 실시간 오토 게인</span><span class="en">Power Switch &amp; Live Auto-Gain</span></span><span class="tag gold">POWER LINK</span></div>
+          <p><span class="ko">좌측 전원 버튼을 켜면(ON) 믹스다운과 동일한 -1.0 dBFS 기준으로 실시간 음량을 동기화합니다. 끄면(BYP) 원본 볼륨으로 복귀합니다.</span><span class="en">Turning Power ON syncs live playback to the -1.0 dBFS mixdown target. OFF (BYP) returns to raw stem gain.</span></p>
+        </div>
+        <div class="card">
+          <div class="card-hd"><span class="card-title"><span class="ko">악기별 스테레오 폭 노브 (0% ~ 150%)</span><span class="en">Per-Stem Width Knobs (0% ~ 150%)</span></span><span class="tag">IMAGER</span></div>
+          <p><span class="ko"><b>0% (MONO):</b> 베이스·리드 보컬 정위 고정 / <b>100%:</b> 원본 유지 / <b>120~150%:</b> 기타·피아노·코러스를 좌우 공간으로 넓게 확장.</span><span class="en"><b>0% (MONO):</b> Center lock for bass &amp; lead / <b>100%:</b> Original width / <b>120–150%:</b> Wide stereo spread for guitar, piano, and chorus.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-vvc">
+      <div class="sec-title"><span class="ko">4. VVC (Voxbox Vocal Console · 9노브)</span><span class="en">4. VVC (Voxbox Vocal Console · 9-Knob Strip)</span></div>
+      <div class="shot-box">
+        <a class="zoom" href="images/04_vvc_console.webp"><img src="images/04_vvc_console.webp" width="2226" height="94" alt="VVC Console" loading="lazy"></a>
+        <div class="shot-cap"><span><span class="ko"><b>[VVC 랙]</b> WARM · CLARITY · AIR · SIB · GATE · COMP · WIDTH · SPACE · HARM 9노브 채널 스트립</span><span class="en"><b>[VVC Rack]</b> 9-Knob Channel Strip: WARM · CLARITY · AIR · SIB · GATE · COMP · WIDTH · SPACE · HARM</span></span><span><span class="ko">🔍 클릭 시 확대</span><span class="en">🔍 Click to Zoom</span></span></div>
+      </div>
+      <div class="tbl"><table>
+        <thead>
+          <tr><th style="width:15%"><span class="ko">노브 이름</span><span class="en">Knob</span></th><th style="width:24%"><span class="ko">동작 주파수 / 회로</span><span class="en">Frequency / Circuit</span></th><th><span class="ko">역할 및 실전 추천 세팅</span><span class="en">Function &amp; Recommended Usage</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>WARM</code></td><td><span class="ko">185Hz 로우쉘프 + 새츄레이션</span><span class="en">185Hz Low-Shelf + Saturation</span></td><td><span class="ko">가벼운 보컬에 따뜻한 두께감을 더합니다. 올릴수록 배음도 함께 늘어 밀도가 생깁니다. (기본 45%)</span><span class="en">Adds warm body to thin vocals. Turning it up also adds saturation harmonics for density. (Default 45%)</span></td></tr>
+          <tr><td><code>CLARITY</code></td><td><span class="ko">3.2kHz 피킹 EQ</span><span class="en">3.2kHz Presence Peak</span></td><td><span class="ko">반주에 묻히는 가사 발음과 보컬의 존재감을 앞으로 끌어냅니다. 50%가 원음이고, 그보다 내리면 부드러워집니다.</span><span class="en">Brings lyrics and vocal presence forward. 50% is neutral; lower settings sound softer.</span></td></tr>
+          <tr><td><code>AIR</code></td><td><span class="ko">10.5kHz 하이쉘프</span><span class="en">10.5kHz High-Shelf</span></td><td><span class="ko">고역의 개방감과 숨소리의 반짝임을 살립니다. 25%가 원음입니다.</span><span class="en">Opens up the top end and breath detail. 25% is neutral.</span></td></tr>
+          <tr><td><code>SIB</code></td><td><span class="ko">6.8kHz 치찰음 컷</span><span class="en">6.8kHz Sibilance Cut</span></td><td><span class="ko">'스, 츠, 시' 발음의 날카로운 대역을 줄입니다. 올릴수록 많이 깎이고 0%면 꺼집니다. (기본 45%)</span><span class="en">Reduces the harsh 'S' and 'T' band. Higher settings cut more; 0% is off. (Default 45%)</span></td></tr>
+          <tr><td><code>GATE</code></td><td><span class="ko">40~145Hz 로우컷 (하이패스)</span><span class="en">40–145Hz Low Cut (High-Pass)</span></td><td><span class="ko">마이크 팝 노이즈와 불필요한 초저역 울림을 잘라 냅니다. 올릴수록 더 높은 음역까지 깎입니다. (기본 55%, 약 98Hz)</span><span class="en">Removes mic pops and low-end rumble. Higher settings cut further up. (Default 55%, about 98Hz)</span></td></tr>
+          <tr><td><code>COMP</code></td><td><span class="ko">보컬 컴프레서</span><span class="en">Vocal Compressor</span></td><td><span class="ko">작게 읊조리는 부분과 크게 지르는 부분의 음량 차이를 줄입니다. 기본값 0%에서는 꺼져 있습니다.</span><span class="en">Evens out soft and loud passages. Off at the default 0%.</span></td></tr>
+          <tr><td><code>WIDTH</code></td><td><span class="ko">보컬 스테레오 폭</span><span class="en">Vocal Stereo Width</span></td><td><span class="ko">보컬의 좌우 폭을 조절합니다. 45%가 원래 폭, 0%는 모노입니다. (리드 보컬은 과도한 확장 주의)</span><span class="en">Sets the vocal stereo width. 45% is the original width, 0% is mono (keep subtle on lead vocals).</span></td></tr>
+          <tr><td><code>SPACE</code></td><td><span class="ko">보컬 공간 리버브</span><span class="en">Vocal Reverb Amount</span></td><td><span class="ko">건조한 보컬에 잔향을 입혀 반주와 자연스럽게 섞이게 합니다. 0%면 잔향이 없습니다. (기본 25%)</span><span class="en">Adds reverb so dry vocals blend into the backing track. 0% is fully dry. (Default 25%)</span></td></tr>
+          <tr><td><code>HARM</code></td><td><span class="ko">코러스 트랙 볼륨</span><span class="en">Chorus Track Volume</span></td><td><span class="ko">코러스(화음) 트랙의 볼륨을 한꺼번에 맞춥니다. 돌리면 성부별로 따로 맞춘 볼륨도 같은 값으로 바뀝니다. (기본 78%)</span><span class="en">Sets the volume of all chorus (harmony) tracks at once. Turning it overwrites volumes set per part. (Default 78%)</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section id="sec-harm">
+      <div class="sec-title"><span class="ko">5. VRDS 스마트 하모나이저 &amp; 가사(LYRICS) 연동</span><span class="en">5. VRDS Smart Harmonizer &amp; Lyrics Sync</span></div>
+      <p class="sec-desc"><span class="ko">보컬 한 트랙을 분석해 위아래 화음과 더블링 코러스를 만들어 주는 기능입니다. 만드는 순서대로 따라 하시고, 옵션은 아래 표에서 찾아보세요. 하모나이저는 지금도 계속 다듬고 있어서, 앞으로 업데이트에서 소리와 옵션이 더 좋아질 수 있습니다.</span><span class="en">Analyzes a single vocal track and builds upper and lower harmonies plus doubled chorus parts. Follow the steps in order, then look up each option in the table below. The Harmonizer is still being refined, so its sound and options may improve in future updates.</span></p>
+      <div class="shot-box">
+        <a class="zoom" href="images/05_harmonizer_lyrics.webp"><img src="images/05_harmonizer_lyrics.webp" width="1491" height="702" alt="Harmonizer &amp; Lyrics" loading="lazy"></a>
+        <div class="shot-cap"><span><span class="ko"><b>[가사·하모나이저 연동]</b> 좌측 LYRICS 실시간 구절 동기화 창 + 중앙 VRDS 스마트 하모나이저 및 링 휠</span><span class="en"><b>[Lyrics &amp; Harmonizer Sync]</b> Left LYRICS Realtime Sync Panel + Center VRDS Smart Harmonizer &amp; Ring Wheel</span></span><span><span class="ko">🔍 클릭 시 확대</span><span class="en">🔍 Click to Zoom</span></span></div>
+      </div>
+      <div class="wf-box">
+        <div class="wf-title"><span class="ko">코러스 만들기: 처음부터 LSSP로 가져오기까지</span><span class="en">Making a Chorus: From Start to LSSP</span></div>
+        <div class="wf-steps">
+          <div class="wf-step"><span class="step-num">STEP 1</span><span><span class="ko">VRDS 보컬 랩에 보컬 트랙을 올립니다. 반주가 섞이지 않은 깨끗한 보컬일수록 화음이 깔끔합니다.</span><span class="en">Load a vocal track into VRDS Vocal Lab. The cleaner the vocal (no backing bleed), the cleaner the harmony.</span></span></div>
+          <div class="wf-step"><span class="step-num">STEP 2</span><span><span class="ko">왼쪽 위 탭에서 <b>HARM</b>을 누르면 하모나이저 창이 열립니다.</span><span class="en">Click the <b>HARM</b> tab at the top left to open the Harmonizer window.</span></span></div>
+          <div class="wf-step"><span class="step-num">STEP 3</span><span><span class="ko">처음에는 기본 프리셋 <b>01. Auto</b>와 <b>A · VOCODER</b> 엔진 그대로 두세요. 음색 모델이 없어도 바로 만들 수 있습니다. 다른 스타일은 위쪽 프리셋 이름을 눌러 목록에서 고릅니다.</span><span class="en">Start with the default preset <b>01. Auto</b> and the <b>A · VOCODER</b> engine. No voice model is needed. To try another style, click the preset name at the top and pick from the list.</span></span></div>
+          <div class="wf-step"><span class="step-num">STEP 4</span><span><span class="ko">일부 가사에만 화음을 넣고 싶으면 왼쪽 <b>LYRICS</b> 목록에서 그 줄만 체크합니다. 하나도 체크하지 않으면 곡 전체가 대상입니다.</span><span class="en">To harmonize only certain lines, tick them in the <b>LYRICS</b> list on the left. With nothing ticked, the whole song is used.</span></span></div>
+          <div class="wf-step"><span class="step-num">STEP 5</span><span><span class="ko">가운데 <b>GENERATE</b>를 누릅니다. 창이 닫히고 진행 상황이 표시됩니다. 곡 길이와 PC 성능에 따라 몇 분 걸릴 수 있습니다.</span><span class="en">Press <b>GENERATE</b> in the center. The window closes and progress is shown. It can take a few minutes depending on song length and your PC.</span></span></div>
+          <div class="wf-step"><span class="step-num">STEP 6</span><span><span class="ko">보컬 아래에 <code>CHORUS TREE</code> 폴더가 생깁니다. 성부별로 <b>M</b>(끄기), <b>S</b>(혼자 듣기), 볼륨을 조절합니다. 다시 GENERATE를 누르면 이전 화음은 새 결과로 바뀝니다.</span><span class="en">A <code>CHORUS TREE</code> folder appears under the vocal. Use <b>M</b> (mute), <b>S</b> (solo) and volume on each part. Generating again replaces the previous harmony.</span></span></div>
+          <div class="wf-step"><span class="step-num">STEP 7</span><span><span class="ko">트랙이나 <code>CHORUS TREE</code> 줄을 <b>우클릭 → 이 곡 MR 가져오기</b>로 반주를 얹어 함께 들어 봅니다.</span><span class="en"><b>Right-click</b> a track or the <code>CHORUS TREE</code> row and choose <b>Import MR of This Song</b> to listen with the backing track.</span></span></div>
+          <div class="wf-step"><span class="step-num">STEP 8</span><span><span class="ko">마음에 들면 LSSP에서 같은 곡을 열고, 트랙 목록에서 <b>우클릭 → VRDS 코러스 트리 가져오기</b>를 고릅니다. 성부별 트랙이 LSSP 믹서로 들어갑니다.</span><span class="en">When you like it, open the same song in LSSP, <b>right-click</b> the track list and choose <b>Import VRDS Chorus Tree</b>. Each part lands in the LSSP mixer as its own track.</span></span></div>
+        </div>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th style="width:22%"><span class="ko">버튼 / 노브</span><span class="en">Control</span></th><th style="width:20%"><span class="ko">구분</span><span class="en">Type</span></th><th><span class="ko">하는 일</span><span class="en">What It Does</span></th></tr></thead>
+        <tbody>
+          <tr><td><code>A · VOCODER</code></td><td><span class="ko">기본 엔진</span><span class="en">Default engine</span></td><td><span class="ko">내 보컬의 음높이만 옮겨 화음을 만듭니다. 숨소리와 발음이 그대로 남고 음색 모델이 필요 없습니다.</span><span class="en">Builds harmony by shifting your own vocal. Breath and diction stay intact, and no voice model is needed.</span></td></tr>
+          <tr><td><code>B · RVR</code></td><td><span class="ko">AI 음색 엔진</span><span class="en">AI voice engine</span></td><td><span class="ko">화음을 다른 목소리로 바꿉니다. 직접 준비하거나 학습한 음색 모델(.pth)이 있을 때만 쓰세요. 그래픽 메모리 12GB 이상을 권장합니다.</span><span class="en">Re-sings the harmony in another voice. Use it only if you have your own voice model (.pth). 12 GB or more of VRAM is recommended.</span></td></tr>
+          <tr><td><code>C · AUTO REST</code></td><td><span class="ko">기본 꺼짐</span><span class="en">Off by default</span></td><td><span class="ko">곡 구조를 분석해 후렴 위주로 화음을 넣고 벌스와 간주에서는 쉽니다. A나 B와 함께 켭니다.</span><span class="en">Analyzes the song structure, sings mainly in the choruses and rests in verses and breaks. Works together with A or B.</span></td></tr>
+          <tr><td><code>SMART SKIP</code></td><td><span class="ko">기본 켜짐</span><span class="en">On by default</span></td><td><span class="ko">반주와 부딪치는 긴 음은 쉽니다. 끄면 쉬지 않고 다른 간격의 화음으로 비켜 부릅니다.</span><span class="en">Rests on long notes that clash with the backing. When off, it moves to another interval instead of resting.</span></td></tr>
+          <tr><td><code>CHORD</code></td><td><span class="ko">기본 켜짐</span><span class="en">On by default</span></td><td><span class="ko">위 3도와 아래 3도 화음을 만듭니다.</span><span class="en">Adds the upper 3rd and lower 3rd parts.</span></td></tr>
+          <tr><td><code>CHOIR</code></td><td><span class="ko">기본 켜짐</span><span class="en">On by default</span></td><td><span class="ko">리드와 같은 음을 좌우에 깔아 두텁게 만듭니다(유니즌 L/R).</span><span class="en">Doubles the lead melody left and right for thickness (Unison L/R).</span></td></tr>
+          <tr><td><code>OCTAVES</code></td><td><span class="ko">기본 꺼짐</span><span class="en">Off by default</span></td><td><span class="ko">한 옥타브 아래 성부를 더합니다. C · AUTO REST를 켜면 이 성부는 쓰지 않습니다.</span><span class="en">Adds a part one octave below. Not used while C · AUTO REST is on.</span></td></tr>
+          <tr><td><code>FALSETTO</code></td><td><span class="ko">기본 켜짐</span><span class="en">On by default</span></td><td><span class="ko">위 성부의 저역을 덜고 숨소리를 살려 가성처럼 가볍게 만듭니다.</span><span class="en">Thins the low end of the upper part and lifts its breath for a light, falsetto-like tone.</span></td></tr>
+          <tr><td><code>ENTRY / PITCH</code></td><td><span class="ko">가운데 링</span><span class="en">Center ring</span></td><td><span class="ko">링 위에서 휠을 굴리거나 좌우로 끌면 후렴 몇 마디 전부터 들어올지 정합니다(0이 아니면 C가 자동으로 켜집니다). 위아래로 끌면 위 성부와 아래 성부의 볼륨 균형이 바뀝니다.</span><span class="en">Scroll or drag sideways on the ring to set how many bars before the chorus the harmony enters (any value above 0 turns C on). Drag up or down to balance the upper and lower parts.</span></td></tr>
+          <tr><td><code>KEY</code></td><td><span class="ko">조성</span><span class="en">Key</span></td><td><span class="ko">AUTO면 곡의 조성을 자동으로 찾습니다. 화음이 계속 어긋나면 직접 골라 고정하세요.</span><span class="en">AUTO detects the key. If the harmony keeps sounding off, choose the key yourself to lock it.</span></td></tr>
+          <tr><td><code>PHRASE LOCK / NOTE TRACK</code></td><td><span class="ko">음 고정 방식</span><span class="en">Voicing lock</span></td><td><span class="ko">PHRASE LOCK(기본)은 한 구절 안에서 차분하게 움직이고, NOTE TRACK은 짧은 음까지 더 촘촘히 따라갑니다.</span><span class="en">PHRASE LOCK (default) moves calmly within a phrase. NOTE TRACK follows shorter notes more closely.</span></td></tr>
+          <tr><td><code>AI BRAIN</code></td><td><span class="ko">기본 꺼짐</span><span class="en">Off by default</span></td><td><span class="ko">별도 AI 모델 파일이 있을 때만 작동합니다. 배포판에는 들어 있지 않으니 끈 채로 쓰시면 됩니다.</span><span class="en">Works only with a separate AI model file, which is not included in the release. Leave it off.</span></td></tr>
+          <tr><td><code>SMART 3RD</code></td><td><span class="ko">기본 꺼짐</span><span class="en">Off by default</span></td><td><span class="ko">리드가 높은 구절(C5 부근 이상)에서 위 성부를 아래 3도로 내려 날카로움을 막습니다.</span><span class="en">On high lead phrases (around C5 and up), moves the upper part to a lower 3rd to avoid harshness.</span></td></tr>
+          <tr><td><code>AI UNMASK</code></td><td><span class="ko">리드 자리 비우기</span><span class="en">Room for the lead</span></td><td><span class="ko">코러스에서 리드 보컬의 핵심 대역(1.8~4.2kHz)을 비워 가사가 묻히지 않게 합니다.</span><span class="en">Dips the chorus around 1.8–4.2 kHz so the lead lyrics stay clear.</span></td></tr>
+          <tr><td><code>LOW CUT / AIR / LIMITER</code></td><td><span class="ko">음색 정리</span><span class="en">Tone cleanup</span></td><td><span class="ko">저역 정리 / 9kHz 이상 고역 살리기 / 소리 깨짐 방지입니다.</span><span class="en">Low-end cleanup / a lift above 9 kHz / protection against clipping.</span></td></tr>
+          <tr><td><code>HARMONY MIX</code></td><td><span class="ko">기본 72%</span><span class="en">Default 72%</span></td><td><span class="ko">새로 만들어질 코러스의 전체 볼륨입니다. 만든 뒤에는 트랙 볼륨이나 VVC의 HARM 노브로 맞춥니다.</span><span class="en">Overall volume of the chorus about to be made. Afterwards, use track volume or the VVC HARM knob.</span></td></tr>
+          <tr><td><code>SPREAD</code></td><td><span class="ko">좌우 폭</span><span class="en">Stereo spread</span></td><td><span class="ko">성부를 좌우로 얼마나 벌릴지 정합니다.</span><span class="en">How far the parts are panned apart.</span></td></tr>
+          <tr><td><code>DETUNE / TIMING JITTER / HUMANIZE</code></td><td><span class="ko">사람 같은 어긋남</span><span class="en">Human feel</span></td><td><span class="ko">음정과 박자를 살짝 어긋나게 해 여러 명이 부른 느낌을 냅니다. 너무 올리면 흐트러져 들립니다.</span><span class="en">Slightly offsets pitch and timing so it feels like several singers. Too much sounds loose.</span></td></tr>
+          <tr><td><code>GENDER / FORMANT</code></td><td><span class="ko">목소리 굵기</span><span class="en">Voice character</span></td><td><span class="ko">올리면 가늘고 밝게, 내리면 굵고 어둡게 들립니다.</span><span class="en">Higher sounds thinner and brighter, lower sounds thicker and darker.</span></td></tr>
+        </tbody>
+      </table></div>
+      <div class="tip">💡 <span class="ko"><b>CHORD · CHOIR · OCTAVES</b> 버튼은 01, 02, 10번 프리셋에서 작동합니다. 나머지 프리셋과 13-AUD에서 적용한 스타일은 성부 구성이 정해져 있어 이 세 버튼을 바꿔도 결과가 같습니다.</span><span class="en">The <b>CHORD · CHOIR · OCTAVES</b> buttons work with presets 01, 02 and 10. Other presets, and styles applied from 13-AUD, have fixed parts, so these three buttons do not change the result.</span></div>
+      <div class="shot-box">
+        <a class="zoom" href="images/07_vrds_mr_import.webp"><img src="images/07_vrds_mr_import.webp" width="2568" height="1261" alt="VRDS MR Import" loading="lazy"></a><div class="shot-cap"><span><span class="ko"><b>[VRDS 통합 화면]</b> 좌측 LYRICS 체크박스 연동 · 중앙 CHORUS TREE 4트랙 &amp; 우클릭으로 불러온 하단 MR 트랙</span><span class="en"><b>[VRDS Integrated View]</b> Left LYRICS Checkbox Sync · Center CHORUS TREE 4 Tracks &amp; Right-Click Imported MR Track</span></span><span><span class="ko">🔍 클릭 시 확대</span><span class="en">🔍 Click to Zoom</span></span></div>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-hd"><span class="card-title"><span class="ko">CHORUS TREE에 생기는 트랙</span><span class="en">Tracks in the CHORUS TREE</span></span><span class="tag gold">RESULT</span></div>
+          <p><span class="ko">기본 설정으로 만들면 네 트랙이 생깁니다.<br><b>HIGH +3RD:</b> 위 3도 / <b>LOW -3RD:</b> 아래 3도 / <b>UNISON L · R:</b> 리드와 같은 음을 좌우에 깐 더블링.<br>폴더 줄의 M, S, 볼륨은 코러스 전체에 적용됩니다. 프리셋에 따라 트랙 수와 종류가 달라집니다.</span><span class="en">The default settings create four tracks.<br><b>HIGH +3RD:</b> upper 3rd / <b>LOW -3RD:</b> lower 3rd / <b>UNISON L · R:</b> the lead melody doubled left and right.<br>M, S and volume on the folder row apply to the whole chorus. The number and type of tracks depend on the preset.</span></p>
+        </div>
+        <div class="card">
+          <div class="card-hd"><span class="card-title"><span class="ko">MR 얹어 듣기 (VRDS 트랙 우클릭)</span><span class="en">Listen With the MR (VRDS Right-Click)</span></span><span class="tag green">LSSP → VRDS</span></div>
+          <p><span class="ko"><b>이 곡 MR 가져오기</b>는 LSSP에서 분리해 둔 악기 트랙을 합쳐 VRDS에 반주로 넣습니다. 그 곡을 LSSP에서 먼저 분리해 두어야 합니다.</span><span class="en"><b>Import MR of This Song</b> combines the instrument stems you separated in LSSP and adds them to VRDS as a backing track. Separate the song in LSSP first.</span></p>
+        </div>
+        <div class="card">
+          <div class="card-hd"><span class="card-title"><span class="ko">LSSP로 가져오기 (LSSP 트랙 우클릭)</span><span class="en">Bring It Into LSSP (LSSP Right-Click)</span></span><span class="tag green">VRDS → LSSP</span></div>
+          <p><span class="ko"><b>VRDS 코러스 트리 가져오기</b>는 지금 LSSP에 열린 곡의 코러스만 가져옵니다. 화음을 다시 만든 뒤 한 번 더 가져오면 전에 가져온 성부가 새것으로 바뀝니다. 그다음 LSSP에서 볼륨을 맞추고 <b>MIXDOWN</b>하면 됩니다.</span><span class="en"><b>Import VRDS Chorus Tree</b> only brings in the chorus of the song open in LSSP. After regenerating, import again to replace the earlier parts. Then set the levels in LSSP and press <b>MIXDOWN</b>.</span></p>
+        </div>
+        <div class="card">
+          <div class="card-hd"><span class="card-title"><span class="ko">13-AUD로 스타일 미리 듣기</span><span class="en">Preview Styles With 13-AUD</span></span><span class="tag">AUDITION</span></div>
+          <p><span class="ko"><b>13-AUD → RUN 13</b>을 누르면 곡의 하이라이트로 13가지 스타일을 짧게 만들어 줍니다. ▶로 들어 보고 <b>Apply</b>를 누르면 그 성부 구성이 적용되고, <b>GENERATE</b>로 곡 전체를 만듭니다. 09번과 10번은 음색 모델을 쓰는 스타일입니다.</span><span class="en">Press <b>13-AUD → RUN 13</b> to make short samples of 13 styles from the highlight of the song. Listen with ▶, press <b>Apply</b> to use that set of parts, then <b>GENERATE</b> for the full song. Styles 09 and 10 use a voice model.</span></p>
+        </div>
+      </div>
+      <div class="tip">💡 <span class="ko"><b>저음 보호:</b> 아래 3도 화음이 G3보다 온음 넘게 낮아지는 부분은 웅얼거리지 않도록 잠시 쉽니다. 낮은 구절에서 LOW -3RD가 비어 있어도 고장이 아닙니다.</span><span class="en"><b>Low-note protection:</b> Where the lower 3rd falls more than a whole step below G3, it rests briefly to avoid mumbling. Gaps in LOW -3RD on low phrases are normal.</span></div>
+    </section>
+
+    <section id="sec-rvr">
+      <div class="sec-title"><span class="ko">6. RVR (Retro Vocal Rack · Applio RVC)</span><span class="en">6. RVR (Retro Vocal Rack · Applio RVC)</span></div>
+      <div class="shot-box">
+        <a class="zoom" href="images/06_rvr_front_rear.webp"><img src="images/06_rvr_front_rear.webp" width="2224" height="206" alt="RVR Front and Rear" loading="lazy"></a>
+        <div class="shot-cap"><span><span class="ko"><b>[상단: 전면 변환 패널]</b> R/D · PITCH · TIMBRE · PROTECT · CONVERT / <b>[하단: 후면 학습 패널]</b> +EXTRACT · EPOCHS · ▶ START</span><span class="en"><b>[Top: Front Convert Panel]</b> R/D · PITCH · TIMBRE · PROTECT · CONVERT / <b>[Bottom: Rear Training Panel]</b> +EXTRACT · EPOCHS · ▶ START</span></span><span><span class="ko">🔍 클릭 시 확대</span><span class="en">🔍 Click to Zoom</span></span></div>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-hd"><span class="card-title"><span class="ko">전면 변환: R/D · PITCH · TIMBRE · PROTECT</span><span class="en">Front Convert: R/D · PITCH · TIMBRE · PROTECT</span></span><span class="tag gold">CONVERT</span></div>
+          <p><span class="ko"><b>R/D (디리버브):</b> 변환 전 잔향 제거 (숨소리 곡은 OFF 권장) / <b>PITCH:</b> ±12반음 키 조절 / <b>TIMBRE:</b> 음색 반영도 (일반 0.75, 브레시 0.25) / <b>PROTECT:</b> 자음·숨소리 원음 보호율 (0.33 기본, 최대 0.50).</span><span class="en"><b>R/D:</b> Pre-conversion de-reverb (keep OFF on breathy vocals) / <b>PITCH:</b> ±12 semitones / <b>TIMBRE:</b> Model blend (0.75 standard, 0.25 breathy) / <b>PROTECT:</b> Consonant &amp; breath protection (0.33–0.50).</span></p>
+        </div>
+        <div class="card">
+          <div class="card-hd"><span class="card-title"><span class="ko">후면 학습: REAR I/O (+EXTRACT &amp; TRAIN)</span><span class="en">Rear Train: REAR I/O (+EXTRACT &amp; TRAIN)</span></span><span class="tag green">TRAINING</span></div>
+          <p><span class="ko">우측 <code>REAR I/O</code> 스위치를 누르면 뒷면 패널로 전환됩니다. 깨끗한 보컬이 로드된 상태에서 <b>+EXTRACT</b>로 데이터셋을 자동 추출하고, 모델명과 <b>EPOCHS(150~300)</b> 입력 후 <b>▶ START</b>로 직접 학습합니다.</span><span class="en">Toggle <code>REAR I/O</code> on the right to flip the rack. Click <b>+EXTRACT</b> to build a dataset from clean vocals, enter model name and <b>EPOCHS (150–300)</b>, and hit <b>▶ START</b>.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-edit">
+      <div class="sec-title"><span class="ko">7. 타임라인 편집 &amp; 단축키 가이드</span><span class="en">7. Timeline Editing &amp; Keyboard Shortcuts</span></div>
+      <div class="tbl"><table>
+        <thead><tr><th style="width:24%"><span class="ko">단축키 / 조작</span><span class="en">Shortcut / Action</span></th><th><span class="ko">동작 설명</span><span class="en">Description</span></th></tr></thead>
+        <tbody>
+          <tr><td><code>Space</code> / <code>Esc</code></td><td><span class="ko">재생 및 일시정지 (<code>Space</code>) / 정지 및 처음으로 복귀 (<code>Esc</code>)</span><span class="en">Play / Pause (<code>Space</code>) · Stop and return to start (<code>Esc</code>)</span></td></tr>
+          <tr><td><code>E</code> / <code>W</code></td><td><span class="ko">타임라인 파형 가로 줌 확대 (<code>E</code>) / 축소 (<code>W</code>)</span><span class="en">Horizontal waveform zoom in (<code>E</code>) / zoom out (<code>W</code>)</span></td></tr>
+          <tr><td><code>Alt + Wheel</code></td><td><span class="ko">트랙 세로 높이 확대 및 축소</span><span class="en">Expand or shrink vertical track height</span></td></tr>
+          <tr><td><code>M</code></td><td><span class="ko">현재 재생 헤드 위치에 구간 마커 추가 (두 마커 사이 더블클릭 시 구간 선택)</span><span class="en">Add section marker at playhead (double-click between markers to select range)</span></td></tr>
+          <tr><td><code>+</code> / <code>-</code></td><td><span class="ko">LSSP: 누르는 동안 재생 위치를 앞(<code>+</code>, <code>=</code>, 숫자패드 <code>+</code>) / 뒤(<code>-</code>, 숫자패드 <code>-</code>)로 탐색 (짧게 누르면 0.5초, 누르고 있으면 초당 약 12초). VRDS: 한 번 누를 때마다 5초 앞으로 / 뒤로, 재생 중이면 그 위치에서 이어서 재생</span><span class="en">LSSP: Scan the playhead forward (<code>+</code>, <code>=</code>, numpad <code>+</code>) / back (<code>-</code>, numpad <code>-</code>) while held (tap = 0.5 sec, hold = about 12 sec per second). VRDS: Jump 5 sec forward / back per press, keeps playing if already playing</span></td></tr>
+          <tr><td><code>Right-Click Drag</code></td><td><span class="ko">타임라인 위에서 A-B 구간 루프(반복 재생) 영역 지정</span><span class="en">Drag on timeline ruler to set A-B loop playback region</span></td></tr>
+          <tr><td><code>Del</code> / <code>F3</code></td><td><span class="ko">선택한 VRDS 트랙 삭제 (<code>Del</code>) / LSSP 스템 믹서 열기·닫기 (<code>F3</code>)</span><span class="en">Delete selected VRDS track (<code>Del</code>) / Toggle LSSP Stem Mixer (<code>F3</code>)</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="sec-faq">
+      <div class="sec-title"><span class="ko">8. 증상별 실전 트러블슈팅 (FAQ)</span><span class="en">8. Practical Troubleshooting (FAQ)</span></div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-hd"><span class="card-title"><span class="ko">Q. 공기 반 소리 반 곡에서 화음이 위로 튀어요</span><span class="en">Q. Harmonies jump upward on breathy vocals</span></span><span class="tag gold"><span class="ko">해결법</span><span class="en">FIX</span></span></div>
+          <p><span class="ko">숨소리가 70% 이상인 곡은 엔진 B가 숨소리를 고음 배음으로 오인하기 쉽습니다. <b>엔진 A(보코더)</b>와 <b>PHRASE LOCK</b>을 선택하시면 원본 호흡과 음정 그대로 안정적인 화음이 쌓입니다.</span><span class="en">Heavy breath noise can trick Engine B. Select <b>Engine A (Vocoder)</b> with <b>PHRASE LOCK</b> to lock harmonies onto the original breath and pitch.</span></p>
+        </div>
+        <div class="card">
+          <div class="card-hd"><span class="card-title"><span class="ko">Q. 믹스다운 WAV와 평소 재생 볼륨이 달라요</span><span class="en">Q. Exported WAV volume differs from live playback</span></span><span class="tag"><span class="ko">해결법</span><span class="en">FIX</span></span></div>
+          <p><span class="ko"><b>SWC 콘솔 전원</b>을 켜시면 실시간 재생과 믹스다운 모두 <code>-1.0 dBFS</code> 기준으로 자동 동기화됩니다. 원본 볼륨 그대로 뽑고 싶다면 SWC 전원을 끄고 믹스다운하세요.</span><span class="en">Turn ON <b>SWC Console Power</b> to sync live playback and export to <code>-1.0 dBFS</code>. Turn SWC OFF to export at raw gain.</span></p>
+        </div>
+        <div class="card">
+          <div class="card-hd"><span class="card-title"><span class="ko">Q. 코러스를 넣었더니 메인 보컬 가사가 묻혀요</span><span class="en">Q. Added harmonies mask the lead vocal lyrics</span></span><span class="tag green"><span class="ko">해결법</span><span class="en">FIX</span></span></div>
+          <p><span class="ko">하모나이저의 <b>AI UNMASK</b> 옵션을 켜고, 생성된 코러스 트랙의 SWC 폭을 <code>125~140%</code>로 벌린 뒤 볼륨을 메인 보컬보다 <code>-8dB</code> 이상 낮춰주세요.</span><span class="en">Enable <b>AI UNMASK</b>, widen the chorus stem to <code>125–140%</code> in SWC, and lower chorus volume at least <code>-8 dB</code> below the lead.</span></p>
+        </div>
+      </div>
+    </section>
+  
+    <p class="empty" id="empty" hidden><span class="ko">검색 결과가 없습니다.</span><span class="en">No results.</span></p>
+  </main>
+</div>
+<footer><div class="wrap foot"><span>LSSP &amp; VRDS PROJECT — INDEPENDENT AUDIO TOOLS</span><span>© <span id="yr"></span> 회사원 (LSSP)</span></div></footer>
+<div class="lb" id="lb" role="dialog" aria-label="Image"><img id="lbImg" alt=""></div>
+<script src="manual.js"></script>
+</body>
+</html>
