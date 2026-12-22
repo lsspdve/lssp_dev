@@ -17,6 +17,7 @@
       <a href="#harmony">Harmonizer</a>
       <a href="#demos">Audio Demos</a>
       <a href="#specs">Overview</a>
+      <a href="manual/index.html">Manual</a>
       <a href="#download">Download</a>
       <a href="#support">Support</a>
     </nav>
@@ -36,8 +37,9 @@
       <h1 id="t-hero-title">All-in-one local audio studio for 6-stem separation, vocal re-voicing, and multitrack mixing.</h1>
       <p id="t-hero-desc">Run everything locally on your Windows GPU with zero cloud uploads. Split any track into 6 stems, detect Key &amp; BPM, and send vocals straight to VRDS for AI voice conversion and mixing.</p>
       <div class="hero-btns">
-        <a href="#download" class="btn-primary">Coming Soon (Windows)</a>
+        <a href="#download" class="btn-primary" id="t-hero-dl">Download v1.5.2 (Windows)</a>
         <a href="#vrds" class="btn-secondary">Explore VRDS Studio</a>
+        <a href="manual/index.html" class="btn-secondary">User Manual</a>
       </div>
       <div class="shot-box">
         <img src="assets/lssp_main.png" alt="LSSP Main Studio Screenshot">
@@ -107,7 +109,7 @@
         </div>
         <div class="card">
           <h3 id="t-vrds-4-t">Bandwidth &amp; Radio-Cut Recovery</h3>
-          <p id="t-vrds-4-d">Integrates VoiceFixer neural restoration to open up narrow, band-limited vocals and restore fuller low-mid body and high air.</p>
+          <p id="t-vrds-4-d">Applies neural bandwidth restoration to open up narrow, band-limited vocals and restore fuller low-mid body and high air.</p>
         </div>
       </div>
 </div>
@@ -118,7 +120,7 @@
     <div class="wrap">
       <span class="sec-label purple">WORKSPACE 03 · SMART HARMONIZER</span>
       <h2 id="t-harm-title">4-Part Vocal Harmonizer</h2>
-      <p class="sec-desc" id="t-harm-desc">Automatically generates natural 3rd, octave, and stereo unison backing tracks locked to your song's detected musical key and chord progression.</p>
+      <p class="sec-desc" id="t-harm-desc">Automatically generates natural 3rd, octave, and stereo unison backing tracks locked to your song's detected musical key and chord progression. We are still refining it for a more natural sound, with improvements coming in future updates.</p>
       <div class="shot-box" style="margin-bottom:24px">
         <video id="harmonyVideo" src="assets/harmony.webm" autoplay muted playsinline preload="auto" style="width:100%;display:block;border-radius:10px;background:#0b0d10;"></video>
         <div class="shot-cap">
@@ -217,14 +219,18 @@
 
   <section id="download">
     <div class="wrap">
-      <span class="sec-label">RELEASE STATUS</span>
-      <h2>Coming Soon for Windows.</h2>
+      <span class="sec-label">DOWNLOAD · v1.5.2</span>
+      <h2 id="t-dl-title">Download LSSP v1.5.2 for Windows.</h2>
       <div class="dl-box">
         <div>
-          <p class="sec-desc" style="margin-bottom:16px" id="t-dl-desc">We are putting the final touches on the Windows desktop installer. Public download will open here soon.</p>
-          <span class="btn-secondary" style="display:inline-block;opacity:.75;cursor:default">Windows Build — Coming Soon</span>
+          <p class="sec-desc" style="margin-bottom:16px" id="t-dl-desc">Run the installer and follow the steps. Setup downloads additional packages, so keep your PC connected to the internet while it installs.</p>
+          <div class="dl-actions">
+            <a href="https://github.com/lsspdve/lssp_dev/releases/download/v1.5.2/LSSP_Setup_v1.5.2.exe" class="btn-primary" id="t-dl-btn">Download Installer (107.6 MB)</a>
+            <a href="https://github.com/lsspdve/lssp_dev/releases/tag/v1.5.2" target="_blank" rel="noopener noreferrer" class="btn-secondary" id="t-dl-notes">What's New</a>
+          </div>
         </div>
         <div class="meta-list">
+          <div><span>Version</span><strong>v1.5.2</strong></div>
           <div><span>Platform</span><strong>Windows 10 / 11 (64-bit)</strong></div>
           <div><span>Compute</span><strong>Local GPU (CUDA) / CPU</strong></div>
           <div><span>Suite</span><strong>LSSP + VRDS Desktop</strong></div>
